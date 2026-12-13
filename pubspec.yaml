@@ -1,0 +1,39 @@
+name: end_forge_app
+description: "末影box - 中学编程课 AI 代码助手（DeepSeek + 千问免费 + 本地模型）"
+publish_to: 'none'
+
+version: 1.7.5+26
+
+environment:
+  sdk: ^3.7.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+  file_picker: ^8.1.2
+  path_provider: ^2.1.4
+  share_plus: ^10.1.4
+  llamadart: ^0.11.1
+
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/themes/luotianyi/
+    - assets/themes/end_field/
+    - assets/themes/roco_kingdom/
