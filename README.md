@@ -1,4 +1,4 @@
-# 末影box（终末box）
+# 终末box / 末影box
 
 面向中学编程课的 AI 代码助教：课堂上可以直接连云端大模型讲解代码，断网时也能用手机本地跑一个 3B 模型。Android 手机 / 平板 / 横屏三栏工作台 / Windows 桌面共用一套 Flutter 代码。
 
@@ -71,3 +71,4 @@ Windows 桌面版：`flutter build windows --release`（需 VS 2022 C++ 工具�
 - 第三方依赖、素材、工具链清单：[CREDITS.md](CREDITS.md)
 - 源代码：MIT，见 [LICENSE](LICENSE)
 - `assets/themes/` 内的三套 IP 素材**不在 MIT 授权范围内**，仅限个人学习与非商业演示；公开发布前请替换为自有素材
+
