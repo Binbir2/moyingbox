@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2025-2026 末影box / 终末box contributors
+Copyright (c) 2025-2026 末影box contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -34,3 +34,4 @@ NOTICE / 例外说明
 2. 通过 pub 依赖引入的第三方包与 Flutter SDK，遵循各自的许可证，
    详见 CREDITS.md。
 3. Material Icons 字体，遵循 Apache License 2.0。
+

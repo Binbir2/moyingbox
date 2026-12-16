@@ -1,8 +1,18 @@
-# 终末box / 末影box
+# 末影box
 
 面向中学编程课的 AI 代码助教：课堂上可以直接连云端大模型讲解代码，断网时也能用手机本地跑一个 3B 模型。Android 手机 / 平板 / 横屏三栏工作台 / Windows 桌面共用一套 Flutter 代码。
 
 > 非官方项目，与 DeepSeek、阿里通义、智谱、鹰角网络、腾讯、上海禾念均无隶属关系。第三方 IP 素材的使用限制见 [CREDITS.md](CREDITS.md)。
+
+## 下载
+
+**最新版 v1.7.5** · Android 7.0+ · 145 MB · 含本地推理（arm64-v8a / armeabi-v7a / x86_64）
+
+- 直接下载：[moyingbox_v1.7.5.apk](https://github.com/Binbir2/moyingbox/releases/download/v1.7.5/moyingbox_v1.7.5.apk)
+- 全部历史版本：[Releases](https://github.com/Binbir2/moyingbox/releases)（v0.1.0 起，含 Pro / 手机版 / 源码归档）
+
+> APK 体积超过 GitHub 仓库单文件 100 MB 的限制，所以安装包不作为仓库文件存放，而是挂在 Releases 附件里，仓库内只放源码。
+> SHA-256：`88c792236db157040d7ea369ae7707046b9357a3771d041f3f771b7c370481d1`
 
 ## 功能
 
@@ -71,4 +81,5 @@ Windows 桌面版：`flutter build windows --release`（需 VS 2022 C++ 工具�
 - 第三方依赖、素材、工具链清单：[CREDITS.md](CREDITS.md)
 - 源代码：MIT，见 [LICENSE](LICENSE)
 - `assets/themes/` 内的三套 IP 素材**不在 MIT 授权范围内**，仅限个人学习与非商业演示；公开发布前请替换为自有素材
+
 
