@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'pages/conversation_list_page.dart';
+import 'pages/desktop_page.dart';
 import 'pages/onboarding_page.dart';
 import 'pages/workspace_page.dart';
 import 'services/local_model_service.dart';
 import 'services/storage_service.dart';
 import 'theme/end_theme.dart';
 import 'theme/glass_intensity.dart';
+import 'theme/platform_info.dart';
 import 'theme/theme_controller.dart';
 import 'widgets/ripple_overlay.dart';
 
@@ -113,13 +115,16 @@ class _EndForgeAppState extends State<EndForgeApp> {
           },
           home: widget.firstRun
               ? const OnboardingPage()
-              : LayoutBuilder(
-                  builder: (context, constraints) {
-                    return constraints.maxWidth >= 720
-                        ? WorkspacePage()
-                        : ConversationListPage();
-                  },
-                ),
+              : isDesktopPlatform
+                  // Windows / macOS / Linux：使用桌面端专属布局与交互
+                  ? const DesktopPage()
+                  : LayoutBuilder(
+                      builder: (context, constraints) {
+                        return constraints.maxWidth >= 720
+                            ? WorkspacePage()
+                            : ConversationListPage();
+                      },
+                    ),
         );
       },
     );

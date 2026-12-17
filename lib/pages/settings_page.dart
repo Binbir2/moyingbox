@@ -1,7 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../models/api_config.dart';
 import '../services/deepseek_service.dart';
@@ -14,6 +13,7 @@ import '../theme/theme_controller.dart';
 import '../widgets/glow_widgets.dart';
 import '../widgets/starfield_background.dart';
 import 'onboarding_page.dart';
+import '../services/platform_links.dart';
 
 /// 当前应用版本（与 pubspec 保持一致）
 const String appVersion = '1.7.5';
@@ -543,7 +543,7 @@ class _SettingsBodyState extends State<SettingsBody> {
       'zhipu' => 'https://open.bigmodel.cn/',
       _ => 'https://platform.deepseek.com/api_keys',
     };
-    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    openExternalUrl(url);
   }
 
   Future<void> _addApi() async {
@@ -1134,7 +1134,7 @@ class _ApiEditDialogState extends State<ApiEditDialog> {
           'zhipu' => 'https://open.bigmodel.cn/',
           _ => 'https://platform.deepseek.com/api_keys',
         };
-    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    openExternalUrl(url);
   }
 
   /// 用当前表单值发起一次轻量测试请求

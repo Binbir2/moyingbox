@@ -48,6 +48,11 @@ Future<void> openCodeWithOtherApp(
   final file = '${dir.path}/endforge_${DateTime.now().millisecondsSinceEpoch}.$ext';
   final f = File(file);
   await f.writeAsString(code);
+  if (Platform.isWindows) {
+    // Windows 桌面端不依赖 share_plus：直接在资源管理器中定位到导出的代码文件
+    await Process.run('explorer', ['/select,$file']);
+    return;
+  }
   await Share.shareXFiles(
     [XFile(file, mimeType: 'text/plain')],
     subject: filename,

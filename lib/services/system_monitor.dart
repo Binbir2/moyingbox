@@ -1,8 +1,11 @@
+import 'dart:ffi';
 import 'dart:io';
 
-/// 轻量系统性能采样（Android /proc 读取，低频调用）
-/// CPU 使用率：两次 /proc/stat 采样差值计算（部分安卓系统因沙箱限制无法读取）
-/// 内存：/proc/meminfo 的 MemTotal / MemAvailable
+import 'package:ffi/ffi.dart';
+
+/// 轻量系统性能采样（Android /proc 读取、Windows kernel32 FFI，低频调用）
+/// CPU 使用率：两次采样差值计算（部分安卓系统因沙箱限制无法读取）
+/// 内存：/proc/meminfo 或 GlobalMemoryStatusEx
 class SystemMonitor {
   SystemMonitor._();
   static final SystemMonitor instance = SystemMonitor._();
@@ -12,6 +15,23 @@ class SystemMonitor {
   /// 返回 (cpuPercent, ramUsedPercent, ramUsedMb, ramTotalMb, gpuPercent, tempC)
   /// cpu < 0 / gpu < 0 表示系统限制无法读取；tempC < 0 表示不可用
   Future<({double cpu, double ram, int usedMb, int totalMb, double gpu, double tempC})> sample() async {
+    // Windows 桌面端：通过 kernel32 FFI 读取真实 CPU / 内存（GPU / 温度暂不可用）
+    if (Platform.isWindows) {
+      try {
+        final ram = _WinPerf.readRam();
+        final cpu = _WinPerf.readCpu();
+        return (
+          cpu: cpu,
+          ram: ram.$1,
+          usedMb: ram.$2,
+          totalMb: ram.$3,
+          gpu: -1.0,
+          tempC: -1.0,
+        );
+      } catch (_) {
+        return (cpu: -1.0, ram: 0.0, usedMb: 0, totalMb: 0, gpu: -1.0, tempC: -1.0);
+      }
+    }
     final ram = await _readRam();
     final cpu = await _readCpu();
     final gpu = await _readGpu();
@@ -119,6 +139,89 @@ class SystemMonitor {
       return best ?? -1;
     } catch (_) {
       return -1;
+    }
+  }
+}
+
+// ==================== Windows 性能采样（kernel32 FFI） ====================
+
+final class _MemoryStatusEx extends Struct {
+  @Uint32()
+  external int dwLength;
+  @Uint32()
+  external int dwMemoryLoad;
+  @Uint64()
+  external int ullTotalPhys;
+  @Uint64()
+  external int ullAvailPhys;
+  @Uint64()
+  external int ullTotalPageFile;
+  @Uint64()
+  external int ullAvailPageFile;
+  @Uint64()
+  external int ullTotalVirtual;
+  @Uint64()
+  external int ullAvailVirtual;
+  @Uint64()
+  external int ullAvailExtendedVirtual;
+}
+
+typedef _GlobalMemoryStatusExNative = Int32 Function(Pointer<_MemoryStatusEx>);
+typedef _GlobalMemoryStatusExDart = int Function(Pointer<_MemoryStatusEx>);
+typedef _GetSystemTimesNative = Int32 Function(
+    Pointer<Uint64> idle, Pointer<Uint64> kernel, Pointer<Uint64> user);
+typedef _GetSystemTimesDart = int Function(
+    Pointer<Uint64> idle, Pointer<Uint64> kernel, Pointer<Uint64> user);
+
+/// 仅在 Windows 上被调用时才会加载 kernel32.dll
+class _WinPerf {
+  static final DynamicLibrary _kernel32 = DynamicLibrary.open('kernel32.dll');
+  static final _GlobalMemoryStatusExDart _globalMemoryStatusEx =
+      _kernel32.lookupFunction<_GlobalMemoryStatusExNative, _GlobalMemoryStatusExDart>(
+          'GlobalMemoryStatusEx');
+  static final _GetSystemTimesDart _getSystemTimes =
+      _kernel32.lookupFunction<_GetSystemTimesNative, _GetSystemTimesDart>('GetSystemTimes');
+
+  static List<int>? _prevTimes;
+
+  static (double, int, int) readRam() {
+    final ptr = calloc<_MemoryStatusEx>();
+    try {
+      ptr.ref.dwLength = sizeOf<_MemoryStatusEx>();
+      if (_globalMemoryStatusEx(ptr) == 0) return (0.0, 0, 0);
+      final totalBytes = ptr.ref.ullTotalPhys;
+      final availBytes = ptr.ref.ullAvailPhys;
+      if (totalBytes <= 0) return (0.0, 0, 0);
+      final totalMb = totalBytes ~/ (1024 * 1024);
+      final usedMb = (totalBytes - availBytes) ~/ (1024 * 1024);
+      final pct = ((totalBytes - availBytes) / totalBytes * 100).clamp(0.0, 100.0);
+      return (pct, usedMb, totalMb);
+    } finally {
+      calloc.free(ptr);
+    }
+  }
+
+  static double readCpu() {
+    final idle = calloc<Uint64>();
+    final kernel = calloc<Uint64>();
+    final user = calloc<Uint64>();
+    try {
+      if (_getSystemTimes(idle, kernel, user) == 0) return -1;
+      final cur = [idle.value, kernel.value, user.value];
+      final prev = _prevTimes;
+      _prevTimes = cur;
+      if (prev == null) return -1; // 首次采样需要两次差值
+      final idleDiff = cur[0] - prev[0];
+      final kernelDiff = cur[1] - prev[1]; // 含空闲时间
+      final userDiff = cur[2] - prev[2];
+      final total = kernelDiff + userDiff;
+      if (total <= 0) return -1;
+      final busy = (total - idleDiff) / total * 100;
+      return busy.clamp(0.0, 100.0);
+    } finally {
+      calloc.free(idle);
+      calloc.free(kernel);
+      calloc.free(user);
     }
   }
 }

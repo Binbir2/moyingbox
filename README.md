@@ -65,6 +65,14 @@ flutter build apk --release
 
 Windows 桌面版：`flutter build windows --release`（需 VS 2022 C++ 工具链）。
 
+### Windows 桌面端（v1.7.5 新增）
+
+- 三栏原生桌面布局：可拖拽调宽 / 折叠的侧栏与右侧代码面板，最小窗口 1024×680，启动按屏幕居中，深色标题栏
+- 重做输入区：`Enter` 发送、`Shift+Enter` 换行（输入法组词时不会误发），附件 / 快捷补充 / 发送按钮随窗口宽度自适应
+- 快捷键：`Ctrl+N` 新建对话、`Ctrl+K` 搜索、`Ctrl+B` 侧栏、`Ctrl+Shift+P` 右侧面板、`Ctrl+1` IDE、`Ctrl+,` 设置、`Esc` 停止生成
+- 会话列表支持悬停操作与右键菜单（重命名 / 删除），消息悬停复制，模型选择改为居中弹窗
+- Windows 设备监控通过 `kernel32` FFI 采样 CPU / 内存；外链与分享使用系统协议处理器，不依赖 share_plus 原生插件
+
 ## 使用说明
 
 1. 首次启动走教程页，填写任意一家平台的 API Key（Key 只写本机 `shared_preferences`，不会上传）。
