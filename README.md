@@ -6,13 +6,15 @@
 
 ## 下载
 
-**最新版 v1.7.5** · Android 7.0+ · 145 MB · 含本地推理（arm64-v8a / armeabi-v7a / x86_64）
+**最新版 v1.7.5**
 
-- 直接下载：[moyingbox_v1.7.5.apk](https://github.com/Binbir2/moyingbox/releases/download/v1.7.5/moyingbox_v1.7.5.apk)
+- Android 7.0+ · 145 MB · 含本地推理（arm64-v8a / armeabi-v7a / x86_64）：[moyingbox_v1.7.5.apk](https://github.com/Binbir2/moyingbox/releases/download/v1.7.5/moyingbox_v1.7.5.apk)
+- Windows 10 1809+（x64）· 32 MB · 专用三栏桌面端：[moyingbox_v1.7.5_Windows_x64.zip](https://github.com/Binbir2/moyingbox/releases/download/v1.7.5/moyingbox_v1.7.5_Windows_x64.zip)（解压后双击 `末影box.exe`）
 - 全部历史版本：[Releases](https://github.com/Binbir2/moyingbox/releases)（v0.1.0 起，含 Pro / 手机版 / 源码归档）
 
-> APK 体积超过 GitHub 仓库单文件 100 MB 的限制，所以安装包不作为仓库文件存放，而是挂在 Releases 附件里，仓库内只放源码。
-> SHA-256：`88c792236db157040d7ea369ae7707046b9357a3771d041f3f771b7c370481d1`
+> 安装包不作为仓库文件存放，挂在 Releases 附件里，仓库内只放源码。
+> APK SHA-256：`88c792236db157040d7ea369ae7707046b9357a3771d041f3f771b7c370481d1`
+> Windows ZIP SHA-256：`6be5734013e114925e64d77c05234a1e824c19f0bb39390bd85469643b630407`
 
 ## 功能
 
